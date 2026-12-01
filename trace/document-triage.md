@@ -20,3 +20,9 @@
 | Code | tests/document-triage.test.js, triageDocument: clockStartsAt equals receivedAt and priority is expedited for urgent weekend appeals |
 | Evidence | npm run test:bdd -- --tags @003-US4-AS3: 1 scenario (1 passed) |
 | Not proven by the evidence | That the on-call queue is notified when an expedited appeal arrives outside business hours; the test only checks that the clock starts at receipt and the document is marked expedited |
+
+## Gaps
+Scenario with no automated evidence: 003-US4-AS2.
+Why it matters: if supervisor is not alerted a human might miss reviewing it.
+Unconfirmed capability: that supervisor is alerted somehow.
+Who could confirm it: "Engineering lead".
