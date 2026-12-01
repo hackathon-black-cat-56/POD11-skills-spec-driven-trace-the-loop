@@ -8,3 +8,15 @@
 | Code | src/document-triage.js, triageDocument: confidence < threshold sends the document to human-review |
 | Evidence | npm run test:bdd -- --tags @003-US1-AS1: 3 scenarios (3 passed) |
 | Not proven by the evidence | That a document sent to human review carries a reason, and that Operations can change a type's threshold (003-FR-005) |
+
+
+## Trace 2
+| Link | What you found |
+| --- | --- |
+| Intent | Brief prompt: "Time prior-authorization requests and appeals; flag expedited ones; alert at half the window." |
+| Requirement | 003-FR-014: System MUST start a deadline clock at receipt for every confirmed or suggested prior-authorization request, appeal or grievance; also 003-FR-016: System MUST alert the on-call queue when expedited documents arrive outside business hours |
+| Scenario | 003-US4-AS3: An expedited appeal received at 11:40 p.m. on a Saturday; its clock starts at the original receipt time and the on-call queue is notified |
+| Feature | features/document-triage.feature, "An expedited weekend appeal keeps its original clock" (expedited appeal received at 2026-11-21T23:40:00Z) |
+| Code | tests/document-triage.test.js, triageDocument: clockStartsAt equals receivedAt and priority is expedited for urgent weekend appeals |
+| Evidence | npm run test:bdd -- --tags @003-US4-AS3: 1 scenario (1 passed) |
+| Not proven by the evidence | That the on-call queue is notified when an expedited appeal arrives outside business hours; the test only checks that the clock starts at receipt and the document is marked expedited |
