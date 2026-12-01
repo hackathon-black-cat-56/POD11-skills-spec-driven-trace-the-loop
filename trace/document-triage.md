@@ -1,4 +1,4 @@
-# Trace 1
+## Trace 1
 | Link | What you found |
 | --- | --- |
 | Intent | Brief prompt: "Classify each document with a confidence score; auto-route confident ones, send the rest to people." |
